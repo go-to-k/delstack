@@ -33,6 +33,13 @@ For CDK apps, `delstack cdk` synthesizes, discovers all stacks (including cross-
   brew install go-to-k/tap/delstack
   ```
 
+  delstack is now a Homebrew cask. If you installed it while it was a formula, switch once (`brew upgrade` may not do it for you):
+
+  ```bash
+  brew uninstall delstack
+  brew install --cask go-to-k/tap/delstack
+  ```
+
 - Linux, Darwin (macOS) and Windows
 
   ```bash
