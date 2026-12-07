@@ -14,14 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Setup Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
           go-version-file: go.mod
         id: go
       - name: Cache
-        uses: actions/cache@v5
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: |
             ~/go/pkg/mod
@@ -41,7 +41,7 @@ jobs:
       - name: gofmt (e2e modules)
         run: make gofmt_e2e
       - name: Archive code coverage results
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: code-coverage-report
           path: cover.html
@@ -50,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       # The action installs the latest golangci-lint unless told otherwise, and
       # golangci-lint bundles its own copy of the Go formatter, independent of the Go
       # toolchain in go.mod, so its formatting rules can move ahead of this repository
@@ -61,7 +61,7 @@ jobs:
         id: golangci_lint_version
         run: echo "version=$(cat .golangci-version)" >> "$GITHUB_OUTPUT"
       - name: lint
-        uses: reviewdog/action-golangci-lint@v2
+        uses: reviewdog/action-golangci-lint@284129a3ac23bc5d8ac1522e0b6511df74a8836d # v2.10.2
         with:
           go_version_file: go.mod
           golangci_lint_version: ${{ steps.golangci_lint_version.outputs.version }}
