@@ -1,5 +1,12 @@
 # Changelog
 
+## [v2.17.1](https://github.com/go-to-k/delstack/compare/v2.17.0...v2.17.1) - 2026-12-07
+
+- ci: run releases in a protected environment and pin actions to SHAs by @go-to-k in https://github.com/go-to-k/delstack/pull/694
+- ci: mint the homebrew-tap token from a GitHub App by @go-to-k in https://github.com/go-to-k/delstack/pull/696
+- chore: rename deprecated goreleaser snapshot.name_template by @go-to-k in https://github.com/go-to-k/delstack/pull/697
+- chore: publish to Homebrew as a cask instead of a formula by @go-to-k in https://github.com/go-to-k/delstack/pull/698
+
 ## [v2.17.0](https://github.com/go-to-k/delstack/compare/v2.16.0...v2.17.0) - 2026-11-18
 
 - feat: support force deletion of AWS::Route53::HostedZone by @go-to-k in https://github.com/go-to-k/delstack/pull/691
