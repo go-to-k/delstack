@@ -57,15 +57,19 @@ gofmt_e2e:
 		echo "$$unformatted"; \
 		exit 1; \
 	fi
-# Claude Code and Codex share one set of instructions and skills: AGENTS.md and
-# .agents/skills, with .claude/skills a symlink to the latter. Fail if that drifts,
-# or if a Claude Code hook is registered without a Codex hooks file.
+# Claude Code and Codex share one set of instructions and skills: AGENTS.md (which
+# CLAUDE.md imports) and .agents/skills, with .claude/skills a symlink to the latter.
+# Fail if that drifts, or if either agent gets tracked configuration the other lacks:
+# the only tracked path under .claude/ is the skills symlink, and nothing under .codex/.
 agents_check:
-	@test "$$(readlink .claude/skills)" = "../.agents/skills" || { echo "$(RED).claude/skills must be a symlink to ../.agents/skills$(RESET)"; exit 1; }
+	@test -s AGENTS.md || { echo "$(RED)AGENTS.md is missing or empty$(RESET)"; exit 1; }
 	@test "$$(cat CLAUDE.md)" = "@AGENTS.md" || { echo "$(RED)CLAUDE.md must contain only @AGENTS.md: AGENTS.md is the shared instruction file$(RESET)"; exit 1; }
-	@for d in .claude/skills/*/; do test -f "$$d/SKILL.md" || { echo "$(RED)$$d has no SKILL.md$(RESET)"; exit 1; }; done
-	@if [ -f .claude/settings.json ] && grep -q '"hooks"' .claude/settings.json && [ ! -f .codex/hooks.json ]; then \
-		echo "$(RED).claude/settings.json registers hooks but .codex/hooks.json is missing$(RESET)"; exit 1; \
+	@test "$$(readlink .claude/skills)" = "../.agents/skills" || { echo "$(RED).claude/skills must be a symlink to ../.agents/skills$(RESET)"; exit 1; }
+	@for d in .agents/skills/*/; do ls "$$d" | grep -qx SKILL.md || { echo "$(RED)$$d has no SKILL.md$(RESET)"; exit 1; }; done
+	@extra=$$(git ls-files .claude .codex | grep -vx '.claude/skills'); \
+	if [ -n "$$extra" ]; then \
+		echo "$(RED)tracked agent config other than .claude/skills (add the counterpart for the other agent, then update this check):$(RESET)"; \
+		echo "$$extra"; exit 1; \
 	fi
 mockgen:
 	go generate ./...

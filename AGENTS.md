@@ -6,8 +6,8 @@ This file provides guidance to coding agents (Claude Code and Codex) when workin
 
 - Instructions: this `AGENTS.md` is the single source. Codex reads it directly; Claude Code reads it through `CLAUDE.md`, which only contains `@AGENTS.md` (Claude Code does not load a root `AGENTS.md` on its own). Never put content in `CLAUDE.md`.
 - Skills: `.agents/skills/<name>/SKILL.md` is canonical (Codex reads it directly). `.claude/skills` is a relative symlink to `../.agents/skills` for Claude Code. Add or edit skills under `.agents/skills/` only.
-- No custom agents and no hooks are defined for either agent; `.claude/settings.json` and `.codex/hooks.json` do not exist. If you add a hook to one, add the counterpart for the other.
-- `make agents_check` (run in CI) fails if the symlink drifts, if `CLAUDE.md` is anything but `@AGENTS.md`, or if `.claude/settings.json` registers hooks without a `.codex/hooks.json`.
+- No custom agents, hooks or settings are defined for either agent: nothing else under `.claude/` or `.codex/` is tracked. If you add one for one agent, add the counterpart for the other (Codex: `.codex/agents/*.toml`, `.codex/hooks.json`).
+- `make agents_check` (run in CI) fails if `AGENTS.md` is missing, `CLAUDE.md` is anything but `@AGENTS.md`, the symlink drifts, a skill lacks `SKILL.md`, or any other file under `.claude/` or `.codex/` is tracked.
 
 `delstack` is a Go CLI for force-deleting AWS CloudFormation stacks (including stacks with resources that normally cause `DELETE_FAILED`). See [README.md](README.md) for user-facing behavior and [CONTRIBUTING.md](CONTRIBUTING.md) for the full contributor guide; this file captures the architectural shape needed to navigate the code productively.
 
