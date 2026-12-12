@@ -1,6 +1,6 @@
 # Contributing to delstack
 
-This guide covers what you need to start contributing. For the architectural overview (layered packages, deletion algorithm, mocking strategy), see [CLAUDE.md](CLAUDE.md).
+This guide covers what you need to start contributing. For the architectural overview (layered packages, deletion algorithm, mocking strategy), see [AGENTS.md](AGENTS.md).
 
 ## Project Structure
 
@@ -46,10 +46,10 @@ When adding support for a new AWS resource, first decide whether it is an **Oper
 - **Operator**: force-deletes resources that cause `DELETE_FAILED` during stack deletion (e.g., emptying S3 buckets, deleting ECR images). Reference PR: [#569 (Athena WorkGroup)](https://github.com/go-to-k/delstack/pull/569).
 - **Preprocessor**: runs before CloudFormation deletion. Either a **Checker** (fatal on failure, e.g., deletion-protection check) or a **Modifier** (best-effort, e.g., Lambda VPC detachment).
 
-Detailed step-by-step procedures for each are in the Claude Code skills under [.claude/skills/](.claude/skills/):
+Detailed step-by-step procedures for each are in the agent skills under [.agents/skills/](.agents/skills/) (shared by Claude Code and Codex; `.claude/skills` is a symlink to it):
 
-- [`add-operator`](.claude/skills/add-operator/SKILL.md): all files to touch when adding an Operator (resourcetype, client, operator, factory, collection, tests, README, E2E).
-- [`add-preprocessor`](.claude/skills/add-preprocessor/SKILL.md): all files to touch when adding a Preprocessor, plus the Checker vs Modifier decision.
+- [`add-operator`](.agents/skills/add-operator/SKILL.md): all files to touch when adding an Operator (resourcetype, client, operator, factory, collection, tests, README, E2E).
+- [`add-preprocessor`](.agents/skills/add-preprocessor/SKILL.md): all files to touch when adding a Preprocessor, plus the Checker vs Modifier decision.
 
 ## Testing
 

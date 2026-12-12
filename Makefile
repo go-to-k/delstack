@@ -30,7 +30,7 @@ TEST_COV_RESULT := "$$(go test -race -cover -v ./... -coverpkg=./... -coverprofi
 
 FAIL_CHECK := "^[^\s\t]*FAIL[^\s\t]*$$"
 
-.PHONY: test_diff test test_view lint lint_diff gofmt_e2e mockgen shadow cognit deadcode run build install clean testgen_full testgen_full_retain testgen_large_template testgen_dependency testgen_dependency_retain testgen_preprocessor testgen_vpc_lambda testgen_vpc_endpoint_service testgen_s3files testgen_lambda_edge testgen_deletion_protection testgen_deletion_protection_no_tp testgen_cdk_integration testgen_create_failed testgen_help e2e_full e2e_full_retain e2e_large_template e2e_dependency e2e_dependency_retain e2e_preprocessor e2e_vpc_lambda e2e_vpc_endpoint_service e2e_s3files e2e_lambda_edge e2e_deletion_protection e2e_deletion_protection_no_tp e2e_cdk_integration e2e_create_failed e2e_help
+.PHONY: test_diff test test_view lint lint_diff gofmt_e2e agents_check mockgen shadow cognit deadcode run build install clean testgen_full testgen_full_retain testgen_large_template testgen_dependency testgen_dependency_retain testgen_preprocessor testgen_vpc_lambda testgen_vpc_endpoint_service testgen_s3files testgen_lambda_edge testgen_deletion_protection testgen_deletion_protection_no_tp testgen_cdk_integration testgen_create_failed testgen_help e2e_full e2e_full_retain e2e_large_template e2e_dependency e2e_dependency_retain e2e_preprocessor e2e_vpc_lambda e2e_vpc_endpoint_service e2e_s3files e2e_lambda_edge e2e_deletion_protection e2e_deletion_protection_no_tp e2e_cdk_integration e2e_create_failed e2e_help
 
 test_diff:
 	@! echo $(TEST_DIFF_RESULT) | $(COLORIZE_PASS) | $(COLORIZE_FAIL) | tee /dev/stderr | grep $(FAIL_CHECK) > /dev/null
@@ -56,6 +56,16 @@ gofmt_e2e:
 		echo "$(RED)not gofmt-ed (run \`gofmt -w e2e\`):$(RESET)"; \
 		echo "$$unformatted"; \
 		exit 1; \
+	fi
+# Claude Code and Codex share one set of instructions and skills: AGENTS.md and
+# .agents/skills, with .claude/skills a symlink to the latter. Fail if that drifts,
+# or if a Claude Code hook is registered without a Codex hooks file.
+agents_check:
+	@test "$$(readlink .claude/skills)" = "../.agents/skills" || { echo "$(RED).claude/skills must be a symlink to ../.agents/skills$(RESET)"; exit 1; }
+	@test "$$(cat CLAUDE.md)" = "@AGENTS.md" || { echo "$(RED)CLAUDE.md must contain only @AGENTS.md: AGENTS.md is the shared instruction file$(RESET)"; exit 1; }
+	@for d in .claude/skills/*/; do test -f "$$d/SKILL.md" || { echo "$(RED)$$d has no SKILL.md$(RESET)"; exit 1; }; done
+	@if [ -f .claude/settings.json ] && grep -q '"hooks"' .claude/settings.json && [ ! -f .codex/hooks.json ]; then \
+		echo "$(RED).claude/settings.json registers hooks but .codex/hooks.json is missing$(RESET)"; exit 1; \
 	fi
 mockgen:
 	go generate ./...
