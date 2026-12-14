@@ -1,5 +1,12 @@
 # Changelog
 
+## [v2.17.2](https://github.com/go-to-k/delstack/compare/v2.17.1...v2.17.2) - 2026-12-14
+
+- chore: share agent instructions and skills between Claude Code and Codex by @go-to-k in https://github.com/go-to-k/delstack/pull/703
+- ci: scope the workflow token to what each job needs by @go-to-k in https://github.com/go-to-k/delstack/pull/705
+- ci: lint workflows with zizmor for persisted credentials and broad permissions by @go-to-k in https://github.com/go-to-k/delstack/pull/706
+- ci: run zizmor only when a workflow, composite action or zizmor config changes by @go-to-k in https://github.com/go-to-k/delstack/pull/707
+
 ## [v2.17.1](https://github.com/go-to-k/delstack/compare/v2.17.0...v2.17.1) - 2026-12-07
 
 - ci: run releases in a protected environment and pin actions to SHAs by @go-to-k in https://github.com/go-to-k/delstack/pull/694
